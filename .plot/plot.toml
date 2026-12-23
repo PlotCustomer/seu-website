@@ -1,0 +1,20 @@
+schema = 1
+
+[tools]
+php = "8.3.36"
+
+[services.db]
+protocol = "postgres"
+port = 5432
+environment_variables = ["DATABASE_URL"]
+
+[server]
+protocol = "http"
+port = 3000
+
+[tasks]
+install = "composer install --no-interaction --prefer-dist"
+build = "php artisan view:cache"
+start = "scripts/start.sh"
+check = "./vendor/bin/pint --test && php artisan route:list --except-vendor"
+test = "php artisan test"
